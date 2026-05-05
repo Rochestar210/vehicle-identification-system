@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+<?import javafx.animation.*?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicle_identification_system.controllers.PoliceDashboardController"
+            style="-fx-background-color: #F0F2F5;">
+
+    <top>
+        <VBox>
+            <MenuBar style="-fx-background-color: #1A2236;">
+                <Menu text="File" style="-fx-text-fill: #FFFFFF;">
+                    <MenuItem text="Logout" onAction="#handleLogout" style="-fx-text-fill: #E74C3C; -fx-font-weight: bold;"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit" style="-fx-text-fill: #2C3E50;"/>
+                </Menu>
+                <Menu text="Reports" style="-fx-text-fill: #FFFFFF;">
+                    <MenuItem text="Export Report" onAction="#handleExportReport" style="-fx-text-fill: #2C3E50;"/>
+                    <MenuItem text="Print" onAction="#handlePrint" style="-fx-text-fill: #2C3E50;"/>
+                </Menu>
+                <Menu text="Help" style="-fx-text-fill: #FFFFFF;">
+                    <MenuItem text="About" onAction="#handleAbout" style="-fx-text-fill: #2C3E50;"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-background-color: #1E2D45; -fx-padding: 12 20;">
+                <Label text="POLICE DASHBOARD"
+                       style="-fx-font-size: 18px; -fx-font-weight: bold;
+                              -fx-text-fill: #E74C3C;
+                              -fx-background-color: rgba(231,76,60,0.15);
+                              -fx-padding: 4 10 4 10;
+                              -fx-background-radius: 4;"/>
+                <VBox spacing="0">
+                    <Label text="Vehicle Identification System"
+                           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+                    <Label text="Police Investigation Module"
+                           style="-fx-font-size: 10px; -fx-text-fill: #AAB4C0;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" onAction="#handleRefresh"
+                        style="-fx-background-color: rgba(231,76,60,0.25);
+                               -fx-text-fill: #FFFFFF;
+                               -fx-border-color: rgba(231,76,60,0.5);
+                               -fx-border-radius: 4;
+                               -fx-background-radius: 4;
+                               -fx-padding: 5 14 5 14;
+                               -fx-cursor: hand;">
+                    <effect>
+                        <DropShadow radius="8" offsetX="1" offsetY="2" color="#00000040"/>
+                    </effect>
+                </Button>
+                <!-- BACK TO DASHBOARD BUTTON -->
+                <Button text="Back to Dashboard" onAction="#goBack"
+                        style="-fx-background-color: #3498db;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;
+                               -fx-padding: 8 20;
+                               -fx-background-radius: 5;
+                               -fx-cursor: hand;">
+                    <effect>
+                        <DropShadow radius="8" offsetX="1" offsetY="2" color="#00000040"/>
+                    </effect>
+                </Button>
+                <HBox alignment="CENTER" spacing="8"
+                      style="-fx-background-color: rgba(255,255,255,0.08);
+                             -fx-border-radius: 20;
+                             -fx-background-radius: 20;
+                             -fx-padding: 5 14 5 14;">
+                    <Label text="●" style="-fx-text-fill: #2ECC71; -fx-font-size: 9px;"/>
+                    <Label fx:id="officerNameLabel" text="Officer Smith"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 12px;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 24;">
+
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2">
+                        <Label text="Police Investigation Dashboard"
+                               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A2236;"/>
+                        <Label fx:id="lastUpdatedLabel" text="Last updated: —"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" text="System Operational"
+                           style="-fx-text-fill: #27AE60; -fx-font-size: 12px;
+                                  -fx-background-color: #EAF7EF;
+                                  -fx-border-color: #A9DFC0;
+                                  -fx-border-radius: 4;
+                                  -fx-background-radius: 4;
+                                  -fx-padding: 4 12 4 12;"/>
+                </HBox>
+
+                <!-- KPI Cards -->
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #E2E6ED; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 18 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Total Reports" style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                        <Label fx:id="totalReportsLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                        <ProgressBar fx:id="reportsProgress" progress="0" style="-fx-accent: #e74c3c;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #E2E6ED; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 18 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Active Violations" style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                        <Label fx:id="activeViolationsLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #f39c12;"/>
+                        <ProgressIndicator fx:id="violationsIndicator" progress="0" style="-fx-progress-color: #f39c12;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #E2E6ED; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 18 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Stolen Vehicles" style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                        <Label fx:id="stolenVehiclesLabel" text="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #c0392b;"/>
+                        <ProgressBar fx:id="stolenProgress" progress="0" style="-fx-accent: #c0392b;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Tab Pane -->
+                <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: white; -fx-border-color: #E2E6ED; -fx-border-radius: 8;">
+
+                    <Tab text="Search Vehicle">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <HBox spacing="10">
+                                <TextField fx:id="searchVehicleField" promptText="Enter registration number or Vehicle ID..." HBox.hgrow="ALWAYS" style="-fx-padding: 8;"/>
+                                <Button text="Search" onAction="#handleSearchVehicle" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 20; -fx-cursor: hand;"/>
+                                <Button text="Clear" onAction="#handleClearSearch" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 8 15; -fx-cursor: hand;"/>
+                            </HBox>
+                            <TextArea fx:id="vehicleInfoArea" prefHeight="250" editable="false" wrapText="true" style="-fx-font-family: monospace;"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Add Police Report">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <GridPane hgap="15" vgap="10">
+                                <Label text="Vehicle ID:"/><TextField fx:id="reportVehicleField" GridPane.columnIndex="1"/>
+                                <Label text="Report Type:" GridPane.columnIndex="0" GridPane.rowIndex="1"/><ComboBox fx:id="reportTypeCombo" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <Label text="Report Date:" GridPane.columnIndex="0" GridPane.rowIndex="2"/><DatePicker fx:id="reportDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <Label text="Officer Name:" GridPane.columnIndex="0" GridPane.rowIndex="3"/><TextField fx:id="officerField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="4"/><TextArea fx:id="reportDescField" prefHeight="80" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                            </GridPane>
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Clear" onAction="#handleClearReport" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                                <Button text="Add Report" onAction="#handleAddReport" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Add Violation">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <GridPane hgap="15" vgap="10">
+                                <Label text="Vehicle ID:"/><TextField fx:id="violationVehicleField" GridPane.columnIndex="1"/>
+                                <Label text="Violation Type:"/><TextField fx:id="violationTypeField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <Label text="Violation Date:"/><DatePicker fx:id="violationDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <Label text="Fine Amount (M):"/><TextField fx:id="fineAmountField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                <Label text="Status:"/><ComboBox fx:id="violationStatusCombo" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                            </GridPane>
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <Button text="Clear" onAction="#handleClearViolation" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                                <Button text="Add Violation" onAction="#handleAddViolation" style="-fx-background-color: #f39c12; -fx-text-fill: white;"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Police Reports">
+                        <VBox spacing="10" style="-fx-padding: 20;">
+                            <HBox spacing="10">
+                                <TextField fx:id="reportSearchField" promptText="Search reports..." HBox.hgrow="ALWAYS"/>
+                                <Button text="Export" onAction="#handleExportReports" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                            </HBox>
+                            <TableView fx:id="recentReportsTable" prefHeight="300">
+                                <columns>
+                                    <TableColumn fx:id="colReportId" text="ID" prefWidth="50"/>
+                                    <TableColumn fx:id="colReportVehicle" text="Vehicle" prefWidth="150"/>
+                                    <TableColumn fx:id="colReportType" text="Type" prefWidth="130"/>
+                                    <TableColumn fx:id="colReportDate" text="Date" prefWidth="110"/>
+                                    <TableColumn fx:id="colOfficer" text="Officer" prefWidth="140"/>
+                                    <TableColumn fx:id="colReportDesc" text="Description" prefWidth="200"/>
+                                </columns>
+                            </TableView>
+                            <Pagination fx:id="reportPagination" pageCount="1" maxPageIndicatorCount="5"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Violations">
+                        <VBox spacing="10" style="-fx-padding: 20;">
+                            <TableView fx:id="violationsTable" prefHeight="350">
+                                <columns>
+                                    <TableColumn fx:id="colViolationId" text="ID" prefWidth="50"/>
+                                    <TableColumn fx:id="colViolationVehicle" text="Vehicle" prefWidth="150"/>
+                                    <TableColumn fx:id="colViolationType" text="Type" prefWidth="180"/>
+                                    <TableColumn fx:id="colViolationDate" text="Date" prefWidth="120"/>
+                                    <TableColumn fx:id="colFineAmount" text="Fine (M)" prefWidth="100"/>
+                                    <TableColumn fx:id="colViolationStatus" text="Status" prefWidth="100"/>
+                                </columns>
+                            </TableView>
+                            <Pagination fx:id="violationPagination" pageCount="1" maxPageIndicatorCount="5"/>
+                        </VBox>
+                    </Tab>
+
+                    <Tab text="Alerts">
+                        <VBox spacing="10" style="-fx-padding: 20;">
+                            <Label text="Active Alerts" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                            <ScrollPane fitToWidth="true" prefHeight="250" style="-fx-background-color: #F8F9FB; -fx-border-color: #E2E6ED;">
+                                <VBox fx:id="alertsContainer" spacing="8" style="-fx-padding: 10;"/>
+                            </ScrollPane>
+                        </VBox>
+                    </Tab>
+
+                </TabPane>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16" style="-fx-background-color: #1A2236; -fx-padding: 5 16;">
+            <Label text="●" style="-fx-text-fill: #2ECC71; -fx-font-size: 9px;"/>
+            <Label fx:id="footerStatusLabel" text="Police module ready" style="-fx-text-fill: #AAB4C0;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="dbStatusLabel" text="Database: Connected" style="-fx-text-fill: #5A6E8A;"/>
+            <Button text="Back to Dashboard" onAction="#goBack"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-padding: 5 15; -fx-background-radius: 3; -fx-cursor: hand;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 5 15; -fx-background-radius: 3; -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

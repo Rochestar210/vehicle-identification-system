@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+<?import javafx.animation.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicle_identification_system.controllers.AdminDashboardController"
+            style="-fx-background-color: #F0F2F5;">
+
+    <top>
+        <VBox>
+            <!-- ==================== FULL MENU BAR ==================== -->
+            <MenuBar style="-fx-background-color: #2C3E50; -fx-padding: 2 8 2 8;">
+
+                <!-- ===== FILE MENU ===== -->
+                <Menu text="File" style="-fx-text-fill: #FFFFFF; -fx-background-color: #2C3E50;">
+                    <MenuItem text="Logout" onAction="#handleLogout" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                </Menu>
+
+                <!-- ===== MANAGEMENT MENU ===== -->
+                <Menu text="Management" style="-fx-text-fill: #FFFFFF; -fx-background-color: #2C3E50;">
+                    <MenuItem text="Customer Management" onAction="#openCustomerManagement" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <MenuItem text="Vehicle Management" onAction="#openVehicleManagement" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <MenuItem text="Police Management" onAction="#openPoliceManagement" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <MenuItem text="Service Management" onAction="#openServiceManagement" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <MenuItem text="Insurance Management" onAction="#openInsuranceManagement" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                </Menu>
+
+                <!-- ===== ADMIN PANEL MENU ===== -->
+                <Menu text="Admin Panel" style="-fx-text-fill: #FFFFFF; -fx-background-color: #2C3E50;">
+                    <MenuItem text="User Management" onAction="#handleManageUsers" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <MenuItem text="Customer Queries" onAction="#handleCustomerQueries" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <SeparatorMenuItem/>
+                </Menu>
+
+                <!-- ===== HELP MENU ===== -->
+                <Menu text="Help" style="-fx-text-fill: #FFFFFF; -fx-background-color: #2C3E50;">
+                    <MenuItem text="User Manual" onAction="#openUserManual" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                    <MenuItem text="About" onAction="#handleAbout" style="-fx-text-fill: #000000; -fx-background-color: #ECF0F1;"/>
+                </Menu>
+
+            </MenuBar>
+
+            <!-- ==================== HEADER TOOLBAR ==================== -->
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-background-color: #34495E; -fx-padding: 12 20 12 20;">
+
+                <Label text="VIS"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold;
+                              -fx-text-fill: #5DADE2;
+                              -fx-background-color: rgba(93,173,226,0.2);
+                              -fx-padding: 4 10 4 10;
+                              -fx-background-radius: 4;"/>
+                <VBox spacing="0">
+                    <Label text="Vehicle Identification System"
+                           style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+                    <Label text="Administration Console"
+                           style="-fx-font-size: 10px; -fx-text-fill: #BDC3C7;"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Refresh" onAction="#handleRefreshAll"
+                        style="-fx-background-color: #5DADE2;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-border-radius: 4;
+                               -fx-background-radius: 4;
+                               -fx-padding: 5 14 5 14;
+                               -fx-cursor: hand;">
+                    <effect>
+                        <DropShadow radius="8" offsetX="1" offsetY="2" color="#00000040"/>
+                    </effect>
+                </Button>
+
+                <HBox alignment="CENTER" spacing="8"
+                      style="-fx-background-color: rgba(255,255,255,0.1);
+                             -fx-border-radius: 20;
+                             -fx-background-radius: 20;
+                             -fx-padding: 5 14 5 14;">
+                    <Label text="●" style="-fx-text-fill: #2ECC71; -fx-font-size: 9px;"/>
+                    <Label fx:id="adminNameLabel" text="Administrator"
+                           style="-fx-text-fill: #FFFFFF; -fx-font-size: 12px;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <center>
+        <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 24;">
+
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2">
+                        <Label text="Admin Dashboard"
+                               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A2236;"/>
+                        <Label fx:id="lastUpdatedLabel" text="Last updated: —"
+                               style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" text="System Operational"
+                           style="-fx-text-fill: #27AE60; -fx-font-size: 12px;
+                                  -fx-background-color: #EAF7EF;
+                                  -fx-border-color: #A9DFC0;
+                                  -fx-border-radius: 4;
+                                  -fx-background-radius: 4;
+                                  -fx-padding: 4 12 4 12;"/>
+                </HBox>
+
+                <!-- KPI Cards -->
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-border-color: #E2E6ED;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 18 20 18 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Total Users" style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                        <Label fx:id="totalUsersLabel" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2980B9;"/>
+                        <ProgressBar fx:id="usersProgress" progress="0" style="-fx-accent: #3498db;"/>
+                    </VBox>
+
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-border-color: #E2E6ED;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 18 20 18 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Total Vehicles" style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                        <Label fx:id="totalVehiclesLabel" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #27AE60;"/>
+                        <ProgressBar fx:id="vehiclesProgress" progress="0" style="-fx-accent: #2ecc71;"/>
+                    </VBox>
+
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-border-color: #E2E6ED;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 18 20 18 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Police Reports" style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                        <Label fx:id="totalReportsLabel" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #E74C3C;"/>
+                        <ProgressIndicator fx:id="reportsIndicator" progress="0" style="-fx-progress-color: #e74c3c;"/>
+                    </VBox>
+
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-border-color: #E2E6ED;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 18 20 18 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Services" style="-fx-font-size: 11px; -fx-text-fill: #8A9BB5;"/>
+                        <Label fx:id="totalServicesLabel" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #F39C12;"/>
+                        <ProgressBar fx:id="servicesProgress" progress="0" style="-fx-accent: #f39c12;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Welcome Message Section -->
+                <VBox spacing="12" alignment="CENTER"
+                      style="-fx-background-color: white;
+                             -fx-border-color: #E2E6ED;
+                             -fx-border-radius: 12;
+                             -fx-background-radius: 12;
+                             -fx-padding: 40;">
+                    <Label text="Welcome to the Vehicle Identification System"
+                           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                    <Label text="Use the menu above to manage customers, vehicles, police records, services, and insurance"
+                           style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                    <Label text="Select an option from the Management or Admin Panel menu to get started"
+                           style="-fx-font-size: 12px; -fx-text-fill: #95a5a6;"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- ==================== STATUS BAR ==================== -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: #2C3E50; -fx-padding: 5 16 5 16;">
+            <Label text="●" style="-fx-text-fill: #2ECC71; -fx-font-size: 9px;"/>
+            <Label fx:id="statusBarLabel" text="System ready" style="-fx-text-fill: #BDC3C7;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="dbStatusLabel" text="Database: Connected" style="-fx-text-fill: #2ECC71;"/>
+            <Label text="|" style="-fx-text-fill: #5A6E8A;"/>
+            <Label fx:id="versionLabel" text="v1.0.0 | Faculty of ICT" style="-fx-text-fill: #BDC3C7;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

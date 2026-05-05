@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+
+<VBox spacing="10.0" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.vehicle_identification_system.controllers.DummyController">
+
+    <Label text="SYSTEM INFORMATION and ANALYTICS" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TabPane>
+        <!-- ScrollPane Tab -->
+        <Tab text="Vehicle Database">
+            <ScrollPane fx:id="scrollPane" prefHeight="300" fitToWidth="true">
+                <VBox fx:id="dummyItemsContainer" spacing="5.0"/>
+            </ScrollPane>
+        </Tab>
+
+        <!-- Pagination Tab -->
+        <Tab text="Documentation">
+            <VBox spacing="10.0">
+                <Pagination fx:id="pagination" pageCount="5" maxPageIndicatorCount="5"/>
+                <Label fx:id="pageInfoLabel" text="Select a page" style="-fx-text-fill: blue;"/>
+            </VBox>
+        </Tab>
+
+        <!-- Charts Tab -->
+        <Tab text="Analytics and Charts">
+            <VBox spacing="15.0" style="-fx-padding: 15;">
+
+                <!-- Vehicle Distribution Bar Chart -->
+                <Label text="Vehicle Distribution by Make" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <BarChart fx:id="vehicleChart" title="Vehicles per Manufacturer" prefHeight="250" prefWidth="600">
+                    <xAxis>
+                        <CategoryAxis label="Manufacturer"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Number of Vehicles"/>
+                    </yAxis>
+                </BarChart>
+
+                <Separator/>
+
+                <!-- Service Cost Pie Chart -->
+                <Label text="Service Cost Distribution" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <PieChart fx:id="serviceChart" title="Service Costs by Type" prefHeight="250" prefWidth="600"/>
+
+                <Separator/>
+
+                <!-- System Stats -->
+                <Label text="System Statistics" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <HBox spacing="20.0">
+                    <VBox spacing="5.0" style="-fx-background-color: #3498db; -fx-padding: 15; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+                        <Label text="Total Customers" style="-fx-text-fill: white;"/>
+                        <Label fx:id="totalCustomersLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+                    <VBox spacing="5.0" style="-fx-background-color: #2ecc71; -fx-padding: 15; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+                        <Label text="Total Vehicles" style="-fx-text-fill: white;"/>
+                        <Label fx:id="totalVehiclesLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+                    <VBox spacing="5.0" style="-fx-background-color: #e74c3c; -fx-padding: 15; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+                        <Label text="Total Services" style="-fx-text-fill: white;"/>
+                        <Label fx:id="totalServicesLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+                    <VBox spacing="5.0" style="-fx-background-color: #f39c12; -fx-padding: 15; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+                        <Label text="Police Reports" style="-fx-text-fill: white;"/>
+                        <Label fx:id="totalReportsLabel" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Database Status -->
+                <HBox spacing="10.0" style="-fx-background-color: #2c3e50; -fx-padding: 10; -fx-background-radius: 5;">
+                    <Label text="Database Status:" style="-fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Label fx:id="dbStatusLabel" text="Connected" style="-fx-text-fill: #2ecc71;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Java Version:" style="-fx-text-fill: white;"/>
+                    <Label fx:id="javaVersionLabel" text="" style="-fx-text-fill: #bdc3c7;"/>
+                </HBox>
+            </VBox>
+        </Tab>
+    </TabPane>
+
+</VBox>

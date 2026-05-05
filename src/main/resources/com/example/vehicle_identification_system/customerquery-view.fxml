@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+<?import javafx.animation.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicle_identification_system.controllers.CustomerQueryController"
+            style="-fx-background-color: #F0F2F5;">
+
+    <top>
+        <VBox>
+            <MenuBar style="-fx-background-color: #1A2236;">
+                <Menu text="File" style="-fx-text-fill: #FFFFFF;">
+                    <MenuItem text="Refresh" onAction="#handleRefresh" style="-fx-text-fill: #2C3E50;"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Back to Dashboard" onAction="#goBack" style="-fx-text-fill: #3498db; -fx-font-weight: bold;"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exit" onAction="#handleExit" style="-fx-text-fill: #2C3E50;"/>
+                </Menu>
+                <Menu text="Help" style="-fx-text-fill: #FFFFFF;">
+                    <MenuItem text="About" onAction="#handleAbout" style="-fx-text-fill: #2C3E50;"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox alignment="CENTER_LEFT" spacing="12"
+                  style="-fx-background-color: #2C3E50; -fx-padding: 12 20;">
+                <Label text="CUSTOMER SUPPORT"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold;
+                              -fx-text-fill: #5DADE2;
+                              -fx-background-color: rgba(93,173,226,0.15);
+                              -fx-padding: 6 12 6 12;
+                              -fx-background-radius: 4;"/>
+                <VBox spacing="0">
+                    <Label text="Customer Query Management"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #FFFFFF;"/>
+                    <Label fx:id="userRoleLabel" text="Admin View - Respond to Customer Questions"
+                           style="-fx-font-size: 11px; -fx-text-fill: #AAB4C0;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" onAction="#handleRefresh"
+                        style="-fx-background-color: #5DADE2;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-background-radius: 4;
+                               -fx-padding: 6 15;
+                               -fx-cursor: hand;"/>
+                <Button text="Dashboard" onAction="#goBack"
+                        style="-fx-background-color: #27ae60;
+                               -fx-text-fill: #FFFFFF;
+                               -fx-background-radius: 4;
+                               -fx-padding: 6 15;
+                               -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent;">
+            <VBox spacing="20" style="-fx-padding: 24;">
+
+                <!-- Page Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="2">
+                        <Label text="Customer Questions and Support"
+                               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1A2236;"/>
+                        <Label fx:id="lastUpdatedLabel" text="Live customer inquiries"
+                               style="-fx-font-size: 11px; -fx-text-fill: #566573;"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" text="System Ready"
+                           style="-fx-text-fill: #27AE60; -fx-font-size: 12px;
+                                  -fx-background-color: #EAF7EF;
+                                  -fx-border-color: #A9DFC0;
+                                  -fx-border-radius: 4;
+                                  -fx-background-radius: 4;
+                                  -fx-padding: 4 12 4 12;"/>
+                </HBox>
+
+                <!-- Stats Cards -->
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-border-color: #E2E6ED;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 15 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Total Questions" style="-fx-font-size: 11px; -fx-text-fill: #566573;"/>
+                        <Label fx:id="totalQueriesLabel" text="0"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-border-color: #E2E6ED;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 15 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Pending Response" style="-fx-font-size: 11px; -fx-text-fill: #566573;"/>
+                        <Label fx:id="pendingQueriesLabel" text="0"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #f39c12;"/>
+                    </VBox>
+                    <VBox spacing="6" HBox.hgrow="ALWAYS"
+                          style="-fx-background-color: white;
+                                 -fx-border-color: #E2E6ED;
+                                 -fx-border-radius: 8;
+                                 -fx-background-radius: 8;
+                                 -fx-padding: 15 20;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                        <Label text="Answered" style="-fx-font-size: 11px; -fx-text-fill: #566573;"/>
+                        <Label fx:id="answeredQueriesLabel" text="0"
+                               style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Respond to Question Section (Admin Only) -->
+                <VBox spacing="12" style="-fx-background-color: white;
+                                          -fx-border-color: #FFD54F;
+                                          -fx-border-radius: 12;
+                                          -fx-background-radius: 12;
+                                          -fx-padding: 20;
+                                          -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Respond to Customer Question"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #5D4037;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="formStatus" text="" style="-fx-text-fill: #7f8c8d; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="Select Question:" style="-fx-text-fill: #555; -fx-font-weight: bold;"/>
+                        <ComboBox fx:id="pendingQueryComboBox" promptText="Choose a pending question..."
+                                  prefWidth="400" style="-fx-background-radius: 6;"/>
+                        <Button text="Preview" onAction="#handlePreviewQuery"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <TextArea fx:id="responseArea" promptText="Type your professional response here..."
+                              prefHeight="100" wrapText="true"
+                              style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-control-inner-background: #FAFAFA;"/>
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="Clear" onAction="#handleCancelResponse"
+                                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                        <Button text="Send Response" onAction="#handleSendResponse"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 25; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- All Customer Questions Table -->
+                <VBox spacing="12" style="-fx-background-color: white;
+                                          -fx-border-color: #E2E6ED;
+                                          -fx-border-radius: 12;
+                                          -fx-background-radius: 12;
+                                          -fx-padding: 20;
+                                          -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="All Customer Questions"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <TextField fx:id="searchField" promptText="Search questions..."
+                                   style="-fx-background-radius: 20; -fx-pref-width: 220;"/>
+                    </HBox>
+
+                    <TableView fx:id="queryTable" prefHeight="350"
+                               style="-fx-control-inner-background: #FAFAFA;">
+                        <columns>
+                            <TableColumn fx:id="colQueryId" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colCustomer" text="Customer" prefWidth="150"/>
+                            <TableColumn fx:id="colVehicle" text="Vehicle" prefWidth="130"/>
+                            <TableColumn fx:id="colQueryDate" text="Date" prefWidth="110"/>
+                            <TableColumn fx:id="colQueryText" text="Question" prefWidth="280"/>
+                            <TableColumn fx:id="colResponseText" text="Admin Response" prefWidth="250"/>
+                            <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No questions found." style="-fx-text-fill: #AAB4C0;"/>
+                        </placeholder>
+                    </TableView>
+
+                    <HBox alignment="CENTER_RIGHT" spacing="8">
+                        <Label fx:id="queryCountLabel" text="0 records" style="-fx-text-fill: #566573;"/>
+                        <Pagination fx:id="queryPagination" currentPageIndex="0" pageCount="1"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Pending Questions Table -->
+                <VBox spacing="12" style="-fx-background-color: white;
+                                          -fx-border-color: #E2E6ED;
+                                          -fx-border-radius: 12;
+                                          -fx-background-radius: 12;
+                                          -fx-padding: 20;
+                                          -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+                    <Label text="Pending Questions (Awaiting Response)"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #E67E22;"/>
+
+                    <TableView fx:id="pendingQueryTable" prefHeight="200"
+                               style="-fx-control-inner-background: #FAFAFA;">
+                        <columns>
+                            <TableColumn fx:id="colPendingId" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colPendingCustomer" text="Customer" prefWidth="180"/>
+                            <TableColumn fx:id="colPendingVehicle" text="Vehicle" prefWidth="150"/>
+                            <TableColumn fx:id="colPendingQuestion" text="Question" prefWidth="350"/>
+                            <TableColumn fx:id="colPendingDate" text="Date" prefWidth="120"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No pending questions." style="-fx-text-fill: #AAB4C0;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16"
+              style="-fx-background-color: #1A2236;
+                     -fx-padding: 8 16;
+                     -fx-border-color: #0E1520 transparent transparent transparent;">
+            <Label text="●" style="-fx-text-fill: #2ECC71; -fx-font-size: 9px;"/>
+            <Label fx:id="footerStatusLabel" text="Customer support ready"
+                   style="-fx-text-fill: #AAB4C0; -fx-font-size: 11px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Vehicle Identification System | Customer Support Module"
+                   style="-fx-text-fill: #5A6E8A; -fx-font-size: 10px;"/>
+            <Button text="Back to Dashboard" onAction="#goBack"
+                    style="-fx-background-color: #3498db;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 4;
+                           -fx-padding: 5 15;
+                           -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

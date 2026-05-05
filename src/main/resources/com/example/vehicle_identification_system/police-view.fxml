@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.vehicle_identification_system.controllers.PoliceController">
+
+    <Label text="Police and Incident Tracking" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <TabPane>
+        <!-- Police Reports Tab -->
+        <Tab text="Police Reports">
+            <VBox spacing="10.0" style="-fx-padding: 10;">
+                <HBox spacing="10.0">
+                    <TextField fx:id="reportVehicleField" promptText="Vehicle ID" prefWidth="100"/>
+                    <DatePicker fx:id="reportDatePicker" promptText="Report Date" prefWidth="150"/>
+                    <ComboBox fx:id="reportTypeCombo" promptText="Report Type" prefWidth="150"/>
+                    <TextField fx:id="officerField" promptText="Officer Name" prefWidth="150"/>
+                    <Button text="Add Report" onAction="#handleAddReport" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                </HBox>
+                <TextArea fx:id="reportDescField" promptText="Description" prefHeight="80"/>
+                <TableView fx:id="reportTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colReportId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colReportVehicle" text="Vehicle ID" prefWidth="80"/>
+                        <TableColumn fx:id="colReportDate" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="colReportType" text="Type" prefWidth="120"/>
+                        <TableColumn fx:id="colReportDesc" text="Description" prefWidth="250"/>
+                        <TableColumn fx:id="colOfficer" text="Officer" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Violations Tab -->
+        <Tab text="Violations">
+            <VBox spacing="10.0" style="-fx-padding: 10;">
+                <HBox spacing="10.0">
+                    <TextField fx:id="violationVehicleField" promptText="Vehicle ID" prefWidth="100"/>
+                    <DatePicker fx:id="violationDatePicker" promptText="Violation Date" prefWidth="150"/>
+                    <TextField fx:id="violationTypeField" promptText="Violation Type" prefWidth="200"/>
+                    <TextField fx:id="fineAmountField" promptText="Fine Amount" prefWidth="120"/>
+                    <ComboBox fx:id="violationStatusCombo" promptText="Status" prefWidth="100"/>
+                    <Button text="Add Violation" onAction="#handleAddViolation" style="-fx-background-color: #f39c12; -fx-text-fill: white;"/>
+                </HBox>
+                <TableView fx:id="violationTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colViolationId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colViolationVehicle" text="Vehicle ID" prefWidth="80"/>
+                        <TableColumn fx:id="colViolationDate" text="Date" prefWidth="120"/>
+                        <TableColumn fx:id="colViolationType" text="Type" prefWidth="200"/>
+                        <TableColumn fx:id="colFineAmount" text="Fine" prefWidth="100"/>
+                        <TableColumn fx:id="colViolationStatus" text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+
+    <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: blue;"/>
+
+    <!-- Buttons Row -->
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Refresh All" onAction="#handleRefresh"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-cursor: hand;"/>
+        <Button text="Back to Dashboard" onAction="#goBack"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-cursor: hand;"/>
+        <Button text="Logout" onAction="#handleLogout"
+                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

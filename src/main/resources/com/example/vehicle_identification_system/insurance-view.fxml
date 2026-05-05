@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.effect.*?>
+<?import javafx.animation.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.vehicle_identification_system.controllers.InsuranceController"
+            fitToWidth="true" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER"
+            style="-fx-background-color: transparent; -fx-background: transparent;">
+
+    <VBox spacing="15.0" style="-fx-background-color: #1a1a2e; -fx-padding: 20;">
+
+        <!-- Header -->
+        <Label text="Insurance Management" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #00d4ff;"/>
+
+        <!-- KPI Cards Row -->
+        <HBox spacing="15">
+            <VBox spacing="5" HBox.hgrow="ALWAYS" style="-fx-background-color: #16213e; -fx-border-color: #0f3460; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 15;">
+                <Label text="Total Policies" style="-fx-font-size: 12px; -fx-text-fill: #a0a0a0;"/>
+                <Label fx:id="totalPoliciesLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #4a9eff;"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS" style="-fx-background-color: #16213e; -fx-border-color: #0f3460; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 15;">
+                <Label text="Active Policies" style="-fx-font-size: 12px; -fx-text-fill: #a0a0a0;"/>
+                <Label fx:id="activePoliciesLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #4caf50;"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS" style="-fx-background-color: #16213e; -fx-border-color: #0f3460; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 15;">
+                <Label text="Expired Policies" style="-fx-font-size: 12px; -fx-text-fill: #a0a0a0;"/>
+                <Label fx:id="expiredPoliciesLabel" text="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #ff4757;"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS" style="-fx-background-color: #16213e; -fx-border-color: #0f3460; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 15;">
+                <Label text="Total Premium" style="-fx-font-size: 12px; -fx-text-fill: #a0a0a0;"/>
+                <Label fx:id="totalPremiumLabel" text="M0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #ffa502;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Add Insurance Policy Form -->
+        <TitledPane text="Add New Insurance Policy" expanded="true" animated="false"
+                    style="-fx-background-color: #16213e; -fx-text-fill: white;">
+            <VBox spacing="12" style="-fx-padding: 15;">
+                <GridPane hgap="15" vgap="10">
+                    <!-- Row 0 - Vehicle Selection Dropdown -->
+                    <Label text="Select Vehicle:" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <ComboBox fx:id="vehicleComboBox" GridPane.columnIndex="1" prefWidth="350" promptText="Choose a vehicle..."
+                              style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                    <Button text="Refresh Vehicles" onAction="#refreshVehicles" GridPane.columnIndex="2"
+                            style="-fx-background-color: #4a9eff; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;"/>
+
+                    <!-- Row 1 - Vehicle ID -->
+                    <Label text="Vehicle ID:" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="1"/>
+                    <TextField fx:id="vehicleIdField" editable="false" promptText="Auto-filled"
+                               style="-fx-background-color: #0f3460; -fx-text-fill: #ffffff;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <!-- Row 2 - Vehicle Reg -->
+                    <Label text="Vehicle Reg:" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="2"/>
+                    <TextField fx:id="vehicleRegField" editable="false" promptText="Auto-filled"
+                               style="-fx-background-color: #0f3460; -fx-text-fill: #ffffff;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <!-- Row 3 - Owner Name -->
+                    <Label text="Owner Name:" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="3"/>
+                    <TextField fx:id="ownerNameField" editable="false" promptText="Auto-filled"
+                               style="-fx-background-color: #0f3460; -fx-text-fill: #ffffff;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <!-- Row 4 - Insurance Type -->
+                    <Label text="Insurance Type:" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="insuranceTypeCombo" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="200"
+                              promptText="Select insurance type" style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                    <!-- Row 5 - Provider -->
+                    <Label text="Provider:" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="5"/>
+                    <ComboBox fx:id="providerCombo" GridPane.columnIndex="1" GridPane.rowIndex="5" prefWidth="200"
+                              promptText="Select provider" style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                    <!-- Row 6 - Start Date -->
+                    <Label text="Start Date:" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="6"/>
+                    <DatePicker fx:id="startDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="6" prefWidth="200"
+                                style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                    <!-- Row 7 - End Date -->
+                    <Label text="End Date:" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="7"/>
+                    <DatePicker fx:id="endDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="7" prefWidth="200"
+                                style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                    <!-- Row 8 - Premium Amount -->
+                    <Label text="Premium Amount (M):" style="-fx-font-weight: bold; -fx-text-fill: white;" GridPane.rowIndex="8"/>
+                    <TextField fx:id="premiumField" promptText="0.00"
+                               style="-fx-background-color: #0f3460; -fx-text-fill: white;"
+                               GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                </GridPane>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Clear Form" onAction="#handleClearForm"
+                            style="-fx-background-color: #6c5ce7; -fx-text-fill: white; -fx-cursor: hand; -fx-font-weight: bold;"/>
+                    <Button text="Add Policy" onAction="#handleAddPolicy"
+                            style="-fx-background-color: #00b894; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </TitledPane>
+
+        <!-- Insurance Policies Table -->
+        <TitledPane text="Insurance Policies" expanded="true" animated="false"
+                    style="-fx-background-color: #16213e; -fx-text-fill: white;">
+            <VBox spacing="10">
+                <!-- Search Bar -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Search:" style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <TextField fx:id="searchField" promptText="Search by vehicle or owner..." HBox.hgrow="ALWAYS"
+                               style="-fx-pref-width: 300; -fx-background-color: #0f3460; -fx-text-fill: white; -fx-prompt-text-fill: #a0a0a0;"/>
+                    <Button text="Refresh" onAction="#handleRefresh"
+                            style="-fx-background-color: #4a9eff; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                </HBox>
+
+                <!-- Table - IMPROVED VISIBILITY -->
+                <TableView fx:id="insuranceTable" prefHeight="350">
+                    <columns>
+                        <TableColumn fx:id="colPolicyId" text="Policy ID" prefWidth="70"/>
+                        <TableColumn fx:id="colVehicleId" text="Vehicle ID" prefWidth="70"/>
+                        <TableColumn fx:id="colVehicleReg" text="Registration" prefWidth="120"/>
+                        <TableColumn fx:id="colOwnerName" text="Owner" prefWidth="150"/>
+                        <TableColumn fx:id="colInsuranceType" text="Insurance Type" prefWidth="150"/>
+                        <TableColumn fx:id="colProvider" text="Provider" prefWidth="150"/>
+                        <TableColumn fx:id="colStartDate" text="Start Date" prefWidth="100"/>
+                        <TableColumn fx:id="colEndDate" text="End Date" prefWidth="100"/>
+                        <TableColumn fx:id="colPremium" text="Premium (M)" prefWidth="100"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No insurance policies found." style="-fx-text-fill: #a0a0a0;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </TitledPane>
+
+        <!-- Status Label -->
+        <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: #4a9eff; -fx-font-weight: bold;"/>
+
+        <!-- Action Buttons -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Back to Dashboard" onAction="#goBack"
+                    style="-fx-background-color: #4a9eff; -fx-text-fill: white; -fx-padding: 8 20; -fx-cursor: hand; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 20; -fx-cursor: hand; -fx-font-weight: bold; -fx-background-radius: 5;"/>
+        </HBox>
+
+    </VBox>
+</ScrollPane>

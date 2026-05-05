@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="20.0" alignment="CENTER" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.vehicle_identification_system.controllers.LoginController"
+      style="-fx-background: linear-gradient(#1a2a6c, #b21f1f, #fdbb4d); -fx-background-color: linear-gradient(#1a2a6c, #b21f1f, #fdbb4d);">
+
+    <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 40; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 20, 0.5, 0, 10);" maxWidth="400">
+
+        <Label text="VEHICLE IDENTIFICATION SYSTEM" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a2a6c;"/>
+        <Label text="Login to Access" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+
+        <Separator/>
+
+        <!-- Username Field -->
+        <Label text="Username" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <TextField fx:id="usernameField" promptText="Enter your username" prefHeight="35" style="-fx-background-radius: 5; -fx-padding: 8;"/>
+
+        <!-- Password Field -->
+        <Label text="Password" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <PasswordField fx:id="passwordField" promptText="Enter your password" prefHeight="35" style="-fx-background-radius: 5; -fx-padding: 8;"/>
+
+        <!-- Role Selection Dropdown -->
+        <Label text="Select Role" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        <ComboBox fx:id="roleComboBox" promptText="Select your role" prefHeight="35" prefWidth="Infinity" style="-fx-background-radius: 5;"/>
+
+        <!-- Login Button -->
+        <Button text="LOGIN" onAction="#handleLogin" prefHeight="40" prefWidth="Infinity"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;"/>
+
+        <!-- Status Message -->
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: red;"/>
+
+        <!-- Demo Credentials -->
+        <VBox spacing="5.0" style="-fx-background-color: #ecf0f1; -fx-padding: 10; -fx-background-radius: 5;">
+            <Label text="Demo Credentials:" style="-fx-font-weight: bold; -fx-font-size: 12px;"/>
+            <Label text="Admin: ADMIN / admin123" style="-fx-font-size: 11px; -fx-text-fill: #2c3e50;"/>
+            <Label text="Police: POLICE001 / police123" style="-fx-font-size: 11px; -fx-text-fill: #2c3e50;"/>
+            <Label text="Workshop: WORKSHOP001 / workshop123" style="-fx-font-size: 11px; -fx-text-fill: #2c3e50;"/>
+            <Label text="Insurance: INSURANCE001 / insurance123" style="-fx-font-size: 11px; -fx-text-fill: #2c3e50;"/>
+            <Label text="Customer: CUSTOMER001 / customer123" style="-fx-font-size: 11px; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+
+    </VBox>
+
+</VBox>

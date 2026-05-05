@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.vehicle_identification_system.controllers.ServiceController">
+
+    <Label text="Service History" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <VBox spacing="10.0" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label text="Record New Service" style="-fx-font-weight: bold;"/>
+        <HBox spacing="10.0">
+            <TextField fx:id="serviceVehicleField" promptText="Vehicle ID" prefWidth="100"/>
+            <DatePicker fx:id="serviceDatePicker" promptText="Service Date" prefWidth="150"/>
+            <TextField fx:id="serviceTypeField" promptText="Service Type" prefWidth="150"/>
+            <TextField fx:id="serviceCostField" promptText="Cost (M)" prefWidth="100"/>
+            <Button text="Add Service" onAction="#handleAddService" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+        </HBox>
+        <TextArea fx:id="serviceDescField" promptText="Description" prefHeight="60"/>
+    </VBox>
+
+    <TableView fx:id="serviceTable" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="colServiceId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colServiceVehicle" text="Vehicle ID" prefWidth="80"/>
+            <TableColumn fx:id="colServiceDate" text="Date" prefWidth="120"/>
+            <TableColumn fx:id="colServiceType" text="Service Type" prefWidth="180"/>
+            <TableColumn fx:id="colServiceDesc" text="Description" prefWidth="250"/>
+            <TableColumn fx:id="colServiceCost" text="Cost (M)" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="statusLabel" text="Ready" style="-fx-text-fill: blue;"/>
+
+    <HBox spacing="10.0" alignment="CENTER_RIGHT">
+        <Button text="Refresh" onAction="#handleRefresh" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-cursor: hand;"/>
+        <Button text="← Back to Dashboard" onAction="#goBack" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 20; -fx-cursor: hand; -fx-font-weight: bold;"/>
+    </HBox>
+
+</VBox>
